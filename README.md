@@ -72,6 +72,79 @@ Score: 62/100
 - Print a clear message and return 1 when an ID isn't found.
 - Write pytest tests that use tmp_path so each test gets a fresh data file.
 
+## Usage
+
+### Adding tasks
+```cmd
+python tasks.py add "Buy groceries" --status 1 --desc "I will go to the near store to buy some groceries"
+
+Task 1 added to the list
+
+python tasks.py add "Gym" --status 1 --desc "I will go to the gym and workout 15 mins cardio and 30 mins lifting weights"
+Task 2 added to the list
+
+python tasks.py add "Gym" --status 1 --desc "I will go to the gym and workout 15 mins cardio and 30 mins lifting weights"
+Task 3 added to the list
+
+python tasks.py add "Gym" --status 2 --desc "I will go to the gym and workout 15 mins cardio and 30 mins lifting weights"
+Task 4 added to the list
+```
+
+### Get tasks list
+
+The defaul without using --status will return all the tasks in the list.
+
+```cmd
+python tasks.py list           
+{'id': 1, 'title': 'Buy groceries', 'desc': 'I will go to the near store to buy some groceries', 'status': 1, 'created': '2026-12-19 16:10'}
+{'id': 2, 'title': 'Gym', 'desc': 'I will go to the gym and workout 15 mins cardio and 30 mins lifting weights', 'status': 1, 'created': '2026-12-19 16:11'}
+{'id': 3, 'title': 'Gym', 'desc': 'I will go to the gym and workout 15 mins cardio and 30 mins lifting weights', 'status': 1, 'created': '2026-12-19 16:11'}
+{'id': 4, 'title': 'Gym', 'desc': 'I will go to the gym and workout 15 mins cardio and 30 mins lifting weights', 'status': 2, 'created': '2026-12-19 16:14'}
+```
+
+Here we use --status to return based on the task status.
+
+```cmd
+python tasks.py list --status 0
+No tasks with that status
+
+python tasks.py list --status 1
+{'id': 1, 'title': 'Buy groceries', 'desc': 'I will go to the near store to buy some groceries', 'status': 1, 'created': '2026-12-19 16:10'}
+{'id': 2, 'title': 'Gym', 'desc': 'I will go to the gym and workout 15 mins cardio and 30 mins lifting weights', 'status': 1, 'created': '2026-12-19 16:11'}
+{'id': 3, 'title': 'Gym', 'desc': 'I will go to the gym and workout 15 mins cardio and 30 mins lifting weights', 'status': 1, 'created': '2026-12-19 16:11'}
+
+python tasks.py list --status 2
+{'id': 4, 'title': 'Gym', 'desc': 'I will go to the gym and workout 15 mins cardio and 30 mins lifting weights', 'status': 2, 'created': '2026-12-19 16:14'}
+```
+
+### Delete a task
+
+```cmd
+python tasks.py delete 2
+Task 2 deleted
+
+python tasks.py delete 3       
+Task 3 deleted
+```
+
+```cmd
+python tasks.py list    
+{'id': 1, 'title': 'Buy groceries', 'desc': 'I will go to the near store to buy some groceries', 'status': 1, 'created': '2026-12-19 16:10'}
+{'id': 4, 'title': 'Gym', 'desc': 'I will go to the gym and workout 15 mins cardio and 30 mins lifting weights', 'status': 2, 'created': '2026-12-19 16:14'}
+```
+
+### Change task status
+
+```cmd
+python tasks.py ch 4 0
+Task 4 status set to 0
+```
+
+```cmd
+python tasks.py list  
+{'id': 1, 'title': 'Buy groceries', 'desc': 'I will go to the near store to buy some groceries', 'status': 1, 'created': '2026-12-19 16:10'}
+{'id': 4, 'title': 'Gym', 'desc': 'I will go to the gym and workout 15 mins cardio and 30 mins lifting weights', 'status': 0, 'created': '2026-12-19 16:14'}
+```
 
 ## Parser Explanation
 
